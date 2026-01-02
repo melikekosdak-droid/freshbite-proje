@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshBite | Doğal Lezzetler</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <header>
+    <div class="logo">
+        <a href="index.html" style="text-decoration: none; display: flex; align-items: center;">
+            <span class="logo-icon" style="font-size: 28px; margin-right: 8px;">🌿</span> 
+            <span class="logo-text" style="font-size: 24px; font-weight: 800; color: #333;">
+                Fresh<span style="color: #27ae60;">Bite</span>
+            </span>
+        </a>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html" class="active">Anasayfa</a></li>
+            <li><a href="magaza.html">Mağaza</a></li>
+            <li><a href="saglik.html">Sağlık Ürünleri</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+    </nav>
+
+    <div class="icons">
+        <a href="giris.html" style="text-decoration: none; color: #333; font-weight: 600;">Giriş</a> 
+        <a href="sepetim.html" style="position: relative; text-decoration: none; font-size: 24px; margin-left: 15px;">
+            🛒
+            <span id="cart-count" style="position: absolute; top: -10px; right: -10px; background: red; color: white; border-radius: 50%; padding: 2px 6px; font-size: 12px; display: none;">0</span>
+        </a>
+    </div>
+</header>
+<div class="main-slider" style="position: relative; width: 100%; height: 500px; overflow: hidden; font-family: 'Segoe UI', sans-serif;">
+    <div class="slider-track" id="sliderTrack" style="display: flex; width: 200%; height: 100%; transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);">
+        
+        <div class="slide-item" style="width: 50%; height: 100%; background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=1920') center/cover; display: flex; align-items: center; justify-content: center; color: white; text-align: center;">
+            <div style="padding: 20px;">
+                <h1 style="font-size: 3.5rem; margin-bottom: 10px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5);">Doğadan Tabağınıza</h1>
+                <p style="font-size: 1.4rem; font-style: italic;">En taze malzemelerle hazırlanan eşsiz lezzetler.</p>
+                <a href="#menu" style="display: inline-block; margin-top: 20px; padding: 12px 30px; background: #27ae60; color: white; text-decoration: none; border-radius: 30px; font-weight: bold;">Menüyü Keşfet</a>
+            </div>
+        </div>
+
+        <div class="slide-item" style="width: 50%; height: 100%; background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1920') center/cover; display: flex; align-items: center; justify-content: center; color: white; text-align: center;">
+            <div style="padding: 20px;">
+                <div style="background: #f1c40f; color: #333; display: inline-block; padding: 5px 20px; font-weight: bold; border-radius: 5px; margin-bottom: 15px;">KAÇIRILMAYACAK FIRSAT</div>
+                <h2 style="font-size: 3.5rem; margin-bottom: 10px;">Tüm Siparişlerde %10 İndirim</h2>
+                <p style="font-size: 1.4rem;">Sağlıklı lezzetler şimdi çok daha avantajlı!</p>
+                <a href="#indirim" style="display: inline-block; margin-top: 20px; padding: 12px 30px; background: #e74c3c; color: white; text-decoration: none; border-radius: 30px; font-weight: bold;">Hemen Sipariş Ver</a>
+            </div>
+        </div>
+
+    </div>
+
+    <button onclick="changeSlide(-1)" style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.2); border: none; color: white; font-size: 2rem; padding: 10px 20px; cursor: pointer; border-radius: 50%; z-index: 10;">&#10094;</button>
+    <button onclick="changeSlide(1)" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.2); border: none; color: white; font-size: 2rem; padding: 10px 20px; cursor: pointer; border-radius: 50%; z-index: 10;">&#10095;</button>
+</div>
+
+<script>
+    let activeSlide = 0;
+    const track = document.getElementById('sliderTrack');
+
+    function changeSlide(direction) {
+        activeSlide = (activeSlide + direction + 2) % 2; // 2 slayt arasında döner
+        track.style.transform = `translateX(-${activeSlide * 50}%)`;
+    }
+
+    // 5 saniyede bir otomatik kaydır
+    setInterval(() => changeSlide(1), 8000);
+</script>
+<head>
+    <style>
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            overflow: hidden;
+            margin-top: 70px; /* Header yüksekliğine göre burayı 0 veya 100 yapabilirsin */
+            background-color: #eee; /* Banner yüklenmezse gri alan gözüksün */
+        }
+
+        .slider-wrapper {
+            display: flex;
+            width: 200%; 
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            width: 50%; 
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide::after {
+            content: '';
+            position: absolute;
+            top:0; left:0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4); 
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-align: center;
+        }
+
+        .discount-badge {
+            background: #f1c40f;
+            color: #333;
+            padding: 5px 15px;
+            font-weight: bold;
+            display: inline-block;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .slider-btn {
+            padding: 12px 25px;
+            background: #27ae60 !important; /* Diğer renkleri ezmesi için */
+            color: white !important;
+            text-decoration: none;
+            border-radius: 25px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            color: white;
+            font-size: 20px;
+            z-index: 10;
+        }
+        .next { right: 0; }
+        .prev { left: 0; }
+    </style>
+</head>
+
+   
+
+  <div class="container">
+    <h2 style="text-align:center">Öne Çıkan Lezzetler</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400" alt="Salata">
+            <h3>Avokado Mix</h3>
+            <p>120.00 TL</p>
+            <button class="btn" onclick="addToCart('Avokado Mix', 120.00, 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400')">Sepete Ekle</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400" alt="Kase">
+            <h3>Protein Kasesi</h3>
+            <p>185.00 TL</p>
+            <button class="btn" onclick="addToCart('Protein Kasesi', 185.00, 'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400')">Sepete Ekle</button>
+        </div>
+    </div>
+</div>
+        </div>
+    </div>
+</body>
+</html>
+<section class="testimonials" style="padding: 60px 5%; background-color: #fdfdfd; text-align: center;">
+    <h2 style="color: #27ae60; font-size: 2rem; margin-bottom: 10px;">Müşterilerimiz Ne Diyor?</h2>
+    <p style="color: #666; margin-bottom: 40px;">Sizden gelen güzel geri bildirimler bizim en büyük motivasyonumuz.</p>
+
+    <div class="testimonial-grid" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; max-width: 1200px; margin: 0 auto;">
+        
+        <div class="testimonial-card" style="flex: 1; min-width: 280px; max-width: 350px; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 4px solid #27ae60;">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" style="width: 70px; height: 70px; border-radius: 50%; border: 2px solid #27ae60; margin-bottom: 15px; object-fit: cover;">
+            <div style="color: #f1c40f; margin-bottom: 15px; font-size: 1.2rem;">★★★★★</div>
+            <p style="color: #555; font-style: italic; line-height: 1.6; margin-bottom: 20px;">
+                "Izgara somon tek kelimeyle harikaydı! Hem çok taze hem de porsiyonu oldukça doyurucuydu. Servis hızı beni şaşırttı."
+            </p>
+            <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                <div style="font-weight: bold; color: #333;">Ayşe Yılmaz</div>
+                <span style="color: #999; font-size: 0.8rem;">• Tasarımcı</span>
+            </div>
+        </div>
+
+        <div class="testimonial-card" style="flex: 1; min-width: 280px; max-width: 350px; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 4px solid #27ae60;">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" style="width: 70px; height: 70px; border-radius: 50%; border: 2px solid #27ae60; margin-bottom: 15px; object-fit: cover;">
+            <div style="color: #f1c40f; margin-bottom: 15px; font-size: 1.2rem;">★★★★★</div>
+            <p style="color: #555; font-style: italic; line-height: 1.6; margin-bottom: 20px;">
+                "Diyet yaparken lezzetli bir şeyler bulmak çok zordu, ta ki FreshBite ile tanışana kadar. Fit pizzaları favorim!"
+            </p>
+            <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                <div style="font-weight: bold; color: #333;">Mehmet Kaya</div>
+                <span style="color: #999; font-size: 0.8rem;">• Sporcu</span>
+            </div>
+        </div>
+
+        <div class="testimonial-card" style="flex: 1; min-width: 280px; max-width: 350px; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 4px solid #27ae60;">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" style="width: 70px; height: 70px; border-radius: 50%; border: 2px solid #27ae60; margin-bottom: 15px; object-fit: cover;">
+            <div style="color: #f1c40f; margin-bottom: 15px; font-size: 1.2rem;">★★★★★</div>
+            <p style="color: #555; font-style: italic; line-height: 1.6; margin-bottom: 20px;">
+                "Paketleme o kadar özenliydi ki yemekler restoran masasında servis edilmiş gibi taze geldi. Teşekkürler FreshBite."
+            </p>
+            <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                <div style="font-weight: bold; color: #333;">Selin Demir</div>
+                <span style="color: #999; font-size: 0.8rem;">• Gurme</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>FreshBite</h3>
+            <p>Doğal ve taze malzemelerle, sağlığınızı odağımıza alarak hazırladığımız lezzetleri kapınıza getiriyoruz.</p>
+        </div>
+       <div class="footer-section">
+    <h3>Kurumsal & Yasal</h3>
+    <ul>
+        <li><a href="javascript:void(0)" onclick="openModal('kvkk')">KVKK Aydınlatma Metni</a></li>
+        <li><a href="javascript:void(0)" onclick="openModal('sales')">Mesafeli Satış Sözleşmesi</a></li>
+        <li><a href="javascript:void(0)" onclick="openModal('iade')">İptal ve İade Koşulları</a></li>
+        <li><a href="iletisim.html">Bize Ulaşın</a></li>
+    </ul>
+</div>
+        <div class="footer-section">
+            <h3>İletişim</h3>
+            <p>📍 Lezzet Sokak, No: 45 Kadıköy/İstanbul</p>
+            <p>📞 +90 (212) 555 01 01</p>
+            <p>✉️ destek@freshbite.com</p>
+        </div>
+        <div class="footer-section">
+            <h3>Çalışma Saatleri</h3>
+            <p>Hafta İçi: 09:00 - 22:00</p>
+            <p>Cumartesi: 10:00 - 21:00</p>
+            <p>Pazar: 11:00 - 19:00</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2025 FreshBite Restoran. Tüm Hakları Saklıdır.
+    </div>
+</footer>
+    <script>
+        // 1. Ürün ekleme fonksiyonu
+        function addToCart(name, price, image) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let existingItem = cart.find(item => item.name === name);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: name,
+                    price: parseFloat(price),
+                    image: image,
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount(); // Sayıyı anında güncelle
+            alert(name + " sepete eklendi!");
+        }
+
+        // 2. Sepet simgesindeki sayıyı güncelleme fonksiyonu
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let total = cart.reduce((sum, item) => sum + item.quantity, 0);
+            let badge = document.getElementById('cart-count');
+            
+            if (badge) {
+                badge.innerText = total;
+                badge.style.display = total > 0 ? 'block' : 'none';
+            }
+        }
+
+        // 3. Sayfa yüklendiğinde sayıyı kontrol et
+        window.addEventListener('load', updateCartCount);
+    </script>
+    <script>
+    let slideIndex = 0;
+    function moveSlide(n) {
+        const slides = document.querySelector('.slider-wrapper');
+        slideIndex += n;
+        if (slideIndex > 1) slideIndex = 0; // Toplam slayt sayısı - 1
+        if (slideIndex < 0) slideIndex = 1;
+        slides.style.transform = `translateX(${-slideIndex * 50}%)`;
+    }
+    // Otomatik kayma (5 saniyede bir)
+    setInterval(() => moveSlide(1), 5000);
+</script>
+<script>
+    function openModal(type) {
+        const modal = document.getElementById('agreementModal');
+        const title = document.getElementById('modalTitle');
+        const body = document.getElementById('modalBody');
+
+        if(type === 'kvkk') {
+            title.innerText = "KVKK Aydınlatma Metni";
+            body.innerHTML = `
+                <p><strong>1. Veri Sorumlusu:</strong> FreshBite olarak, kişisel verilerinizin güvenliğine önem veriyoruz.</p>
+                <p><strong>2. İşleme Amacı:</strong> Sipariş süreçlerini yönetmek ve size daha iyi hizmet sunmak adına verilerinizi işliyoruz.</p>
+                <p><strong>3. Paylaşım:</strong> Verileriniz yasal zorunluluklar dışında üçüncü taraflarla paylaşılmaz.</p>
+            `;
+        } else if(type === 'sales') {
+            title.innerText = "Mesafeli Satış Sözleşmesi";
+            body.innerHTML = `
+                <p><strong>1. Konu:</strong> İşbu sözleşme, alıcının satıcıya ait internet sitesi üzerinden sipariş verdiği ürünün satışı ve teslimi ile ilgili hükümleri kapsar.</p>
+                <p><strong>2. Teslimat:</strong> Ürünler taahhüt edilen süre içinde teslim edilir.</p>
+                <p><strong>3. Sorumluluk:</strong> Alıcı, ürünü teslim aldığında kontrol etmekle yükümlüdür.</p>
+            `;
+        } else if(type === 'iade') {
+            title.innerText = "İptal ve İade Koşulları";
+            body.innerHTML = `
+                <p><strong>1. İptal:</strong> Siparişiniz kargoya verilmeden/hazırlanmadan önce iptal edilebilir.</p>
+                <p><strong>2. İade:</strong> Gıda ürünleri, hijyen ve bozulma riski nedeniyle ancak ayıplı (bozuk/hasarlı) olması durumunda iade alınabilir.</p>
+                <p><strong>3. Ücret İadesi:</strong> Onaylanan iadelerin ücreti 7 iş günü içinde kartınıza geri yüklenir.</p>
+            `;
+        }
+
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('agreementModal').style.display = 'none';
+    }
+</script>
+<div id="agreementModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999; justify-content: center; align-items: center;">
+    <div style="background: white; width: 90%; max-width: 600px; max-height: 80vh; border-radius: 10px; position: relative; padding: 30px; overflow-y: auto;">
+        <button onclick="closeModal()" style="position: absolute; right: 15px; top: 15px; border: none; background: none; font-size: 24px; cursor: pointer;">&times;</button>
+        <h3 id="modalTitle" style="color: #27ae60; margin-bottom: 20px;">Sözleşme Başlığı</h3>
+        <div id="modalBody" style="font-size: 14px; line-height: 1.6; color: #444;"></div>
+        <button onclick="closeModal()" style="margin-top: 25px; width: 100%; padding: 12px; background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Anladım, Kapat</button>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Hesabım - FreshBite</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">FRESHBITE</div>
+        <nav><ul>
+            <li><a href="index.html">Anasayfa</a></li>
+            <li><a href="magaza.html">Mağaza</a></li>
+            <li><a href="saglik.html">Sağlık Ürünleri</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+           <li class="cart-wrapper">
+    <a href="sepetim.html" class="cart-icon-link">
+        🛒 <span id="cart-count">0</span>
+    </a>
+</li>
+</li>
+        </ul></nav>
+   <header>
+    <div class="logo">
+        <a href="index.html" style="text-decoration: none; display: flex; align-items: center;">
+            <span class="logo-icon" style="font-size: 28px; margin-right: 8px;">🌿</span> 
+            <span class="logo-text" style="font-size: 24px; font-weight: 800; color: #333;">
+                Fresh<span style="color: #27ae60;">Bite</span>
+            </span>
+        </a>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Anasayfa</a></li>
+            <li><a href="magaza.html">Mağaza</a></li>
+            <li><a href="saglik.html">Sağlık Ürünleri</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container" style="display: flex; justify-content: center; align-items: center; min-height: 80vh;">
+    <div class="contact-form" style="max-width: 400px; width: 100%; padding: 40px; background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
+        <h2 style="text-align:center; color: #27ae60; margin-bottom: 25px;">Hoş Geldiniz</h2>
+        
+        <input type="text" placeholder="Kullanıcı Adı veya E-posta" style="width:100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box;">
+        <input type="password" placeholder="Şifre" style="width:100%; padding: 12px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box;">
+        
+        <button class="btn" style="width:100%; padding: 12px; background-color: #27ae60; color: white; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; transition: 0.3s;">Giriş Yap</button>
+        
+        <hr style="margin:25px 0; border: 0; border-top: 1px solid #eee;">
+        
+        <p style="text-align:center; color: #666; margin-bottom: 15px; font-size: 14px;">Henüz hesabınız yok mu?</p>
+        <button class="btn" onclick="location.href='kayit.html'" style="width:100%; padding: 12px; background-color: #f1f1f1; color: #333; border: 1px solid #ddd; border-radius: 10px; font-weight: bold; cursor: pointer; transition: 0.3s;">Hemen Kayıt Ol</button>
+    </div>
+</div>
+    </div>
+    <footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>FreshBite</h3>
+            <p>Doğal ve taze malzemelerle, sağlığınızı odağımıza alarak hazırladığımız lezzetleri kapınıza getiriyoruz.</p>
+        </div>
+        <div class="footer-section">
+            <h3>Kurumsal & Yasal</h3>
+            <ul>
+                <li><a href="javascript:void(0)" onclick="openModal('kvkk')">KVKK Aydınlatma Metni</a></li>
+                <li><a href="javascript:void(0)" onclick="openModal('sales')">Mesafeli Satış Sözleşmesi</a></li>
+                <li><a href="javascript:void(0)" onclick="openModal('sales')">İptal ve İade Koşulları</a></li>
+                <li><a href="iletisim.html">Bize Ulaşın</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>İletişim</h3>
+            <p>📍 Lezzet Sokak, No: 45 Kadıköy/İstanbul</p>
+            <p>📞 +90 (212) 555 01 01</p>
+            <p>✉️ destek@freshbite.com</p>
+        </div>
+        <div class="footer-section">
+            <h3>Çalışma Saatleri</h3>
+            <p>Hafta İçi: 09:00 - 22:00</p>
+            <p>Cumartesi: 10:00 - 21:00</p>
+            <p>Pazar: 11:00 - 19:00</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2025 FreshBite Restoran. Tüm Hakları Saklıdır.
+    </div>
+</footer>
+</body>
+</html>

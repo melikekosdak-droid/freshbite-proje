@@ -1,0 +1,472 @@
+:root {
+    --primary-color: #4CAF50; /* Açık Yeşil */
+    --secondary-color: #f9f9f9; /* Beyaz/Gri tonu */
+    --text-color: #333;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+/* Navbar Tasarımı */
+header {
+    background-color: var(--white);
+    padding: 0 5%; /* Yanlardan boşluk */
+    height: 80px; /* Sabit yükseklik */
+    display: flex;
+    justify-content: space-between; /* Logo solda, Menü ortada, İkonlar sağda */
+    align-items: center;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+    
+    /* SCROLL İLE GELMESİ İÇİN KRİTİK KISIM */
+    position: fixed; 
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999; /* Her zaman en üstte kalması için */
+}
+
+/* Header sabit olduğu için içeriklerin header'ın altında kalmaması için body'e boşluk veriyoruz */
+body {
+    padding-top: 80px; /* Header yüksekliği kadar boşluk */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: var(--secondary-color);
+}
+
+nav {
+    /* Menüyü tam merkeze oturtmak için */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px; /* Linkler arası boşluk */
+    margin: 0;
+    padding: 0;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    letter-spacing: 1px;
+    z-index: 10; /* Logonun nav altında kalmaması için */
+}
+
+.icons {
+    display: flex;
+    gap: 20px;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+.icons {
+    display: flex;
+    gap: 15px;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* Hero Bölümü */
+.hero {
+    height: 60vh;
+    background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1 { font-size: 3rem; color: var(--primary-color); }
+
+/* Ürün Kartları (Grid Sistemi) */
+.container {
+    padding: 2rem 5%;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--white);
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
+
+.card:hover { transform: translateY(-5px); }
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.btn {
+    background: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+/* Form Tasarımı */
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+/* Footer Tasarımı */
+footer {
+    background-color: #333;
+    color: white;
+    padding: 3rem 5% 1rem;
+    margin-top: 50px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.footer-section h3 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.footer-section p, .footer-section li {
+    font-size: 0.9rem;
+    color: #bbb;
+    line-height: 1.6;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+    color: #bbb;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-section ul li a:hover {
+    color: var(--primary-color);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #444;
+    font-size: 0.8rem;
+    color: #888;
+}
+/* Yazı stilleri için iyileştirme */
+p {
+    line-height: 1.8;
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+}
+
+/* Sayfa başlıkları için */
+h2 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+/* Modern Kart Efektleri */
+.card {
+    background: var(--white);
+    padding: 0; /* İç boşluğu sıfırladık, görsel tam otursun */
+    border-radius: 20px;
+    overflow: hidden; /* Resim taşmasın */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+.card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 40px rgba(76, 175, 80, 0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover img {
+    transform: scale(1.1); /* Resim hafifçe büyür */
+}
+
+.card h3 {
+    margin: 15px 0 5px;
+    font-size: 1.3rem;
+}
+
+.card p {
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Yenilikçi Buton Efekti */
+.btn {
+    background: linear-gradient(135deg, #4CAF50, #81C784);
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+    filter: brightness(1.1);
+}
+
+/* Sayfa Geçiş Efekti (Fade-in) */
+body {
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* Aktif sayfa linki için stil */
+nav ul li a.active {
+    color: #4CAF50 !important; /* Yazı rengini yeşil yapar */
+    border-bottom: 2px solid #4CAF50; /* Altına çizgi ekler */
+    padding-bottom: 5px; /* Çizgi ile yazı arasına mesafe koyar */
+    font-weight: bold; /* Yazıyı biraz kalınlaştırır */
+}
+/* Menüdeki yazıların yan yana durmasını ve sığmasını sağlar */
+nav ul {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 20px;
+    white-space: nowrap;
+}
+
+nav ul li a {
+    text-decoration: none;
+    white-space: nowrap; /* Yazının alt satıra geçmesini engeller */
+}
+/* Aktif sayfa parlaması/alt çizgisi */
+nav ul li a.active {
+    color: #27ae60; /* Yeşil parlama rengi */
+    border-bottom: 2px solid #27ae60;
+    font-weight: bold;
+}
+
+/* Header içindeki ikonlar ve sepet alanı */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+}
+
+.icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.cart-btn {
+    position: relative;
+    text-decoration: none;
+    font-size: 22px;
+}
+
+/* Sepet üzerindeki kırmızı bildirim sayısı */
+#cart-count {
+    position: absolute;
+    top: -10px;
+    right: -12px;
+    background: #e74c3c;
+    color: white;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 50%;
+    display: none; /* Sayı 0 ise gizli kalır */
+}
+/* Mobil Cihazlar İçin (Ekran 768px'den küçükse) */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column; /* Logo, Menü ve İkonları alt alta dizer */
+        height: auto !important; /* Yükseklik sınırını kaldırır */
+        padding: 15px 10px;
+        gap: 15px; /* Aralarındaki boşluğu açar */
+    }
+
+    nav ul {
+        display: flex;
+        flex-direction: row; /* Yan yana tutmaya devam et ama sığmazsa aşağı kaydır */
+        flex-wrap: wrap; /* Sığmayan linkleri bir alt satıra atar */
+        justify-content: center;
+        gap: 10px;
+        padding: 0;
+    }
+
+    nav ul li {
+        margin: 0;
+    }
+
+    nav ul li a {
+        font-size: 14px; /* Mobilde yazı boyutunu biraz küçültür */
+        padding: 5px 8px;
+    }
+
+    .icons {
+        margin-top: 5px;
+        justify-content: center;
+    }
+
+    /* Banner'ın menünün altında kalmaması için pay bırakır */
+    .shop-banner {
+        margin-top: 140px !important; 
+    }
+}
+.slider-container {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    overflow: hidden;
+    margin-top: 70px; /* Menü yüksekliğine göre ayarla */
+}
+
+.slider-wrapper {
+    display: flex;
+    width: 200%; /* Slayt sayısı kadar (2 slayt = %200) */
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    width: 50%; /* Slayt başına genişlik */
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.slide::after {
+    content: '';
+    position: absolute;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4); /* Resim üzerine karartma */
+}
+
+.slide-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    text-align: center;
+}
+
+.discount-badge {
+    background: #f1c40f;
+    color: #333;
+    padding: 5px 15px;
+    font-weight: bold;
+    display: inline-block;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.slider-btn {
+    padding: 12px 25px;
+    background: #27ae60;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    display: inline-block;
+    margin-top: 20px;
+}
+
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.3);
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    color: white;
+    font-size: 20px;
+    z-index: 10;
+}
+
+.next { right: 0; }
+.prev { left: 0; }
